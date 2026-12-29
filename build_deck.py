@@ -514,6 +514,41 @@ tb, tf = textbox(s, 0.85, 6.5, 11.6, 0.45)
 para(tf, "One observation that changed our design: every participant treated “apply” as “fill the form” and never saw OTR as a prerequisite gate — so OTR is now the #1 item on the case file and the spoken recap opens with “pehle OTR banao”.", size=11.5, color=NAVY, bold=True, first=True)
 footer(s, False)
 
+# =====================================================================
+# SLIDE 8 — TEAM MEHHSI
+# =====================================================================
+s = slide(); bg(s, NAVY); brand_corner(s, True)
+kicker(s, "ROUND 1 SUBMISSION  ·  EY TECHATHON 7.0  ·  PROBLEM STATEMENT 3")
+title(s, "Team MehhSI", dark=True, top=0.95, size=36)
+tb, tf = textbox(s, 0.6, 1.85, 12.1, 0.4)
+para(tf, "National Institute of Technology, Patna", size=16, color=AMBER, bold=True, first=True)
+
+members = [
+    ("Shivam Kumar", "Team Leader"),
+    ("Gaurav Yadav", "Team Member"),
+    ("Sarvagya Saumya", "Team Member"),
+]
+for i,(name, role) in enumerate(members):
+    bx = 0.6 + i*4.18
+    add_card(s, bx, 2.75, 3.95, 1.95, NAVY2, line=LINE, line_w=0.75, radius=0.08)
+    av = s.shapes.add_shape(MSO_SHAPE.OVAL, Inches(bx+1.575), Inches(2.98), Inches(0.8), Inches(0.8))
+    av.fill.solid(); av.fill.fore_color.rgb = AMBER; av.line.fill.background(); av.shadow.inherit = False
+    atf = av.text_frame; atf.word_wrap = False
+    ap = atf.paragraphs[0]; ap.alignment = PP_ALIGN.CENTER
+    ar = ap.add_run()
+    _set_run(ar, name.split()[0][0] + name.split()[1][0], 20, NAVY, True, False, 'Calibri')
+    tb, tf = textbox(s, bx+0.2, 3.93, 3.55, 0.4)
+    para(tf, name, size=16, color=WHITE, bold=True, align=PP_ALIGN.CENTER, first=True, sa=0)
+    tb, tf = textbox(s, bx+0.2, 4.32, 3.55, 0.32)
+    para(tf, role, size=11.5, color=AMBER, align=PP_ALIGN.CENTER, first=True, sa=0)
+
+# mission recap strip
+add_card(s, 0.6, 5.15, 12.13, 1.05, AMBER, radius=0.08)
+tb, tf = textbox(s, 0.85, 5.3, 11.6, 0.8)
+para(tf, "तैयार — Taiyaar: from spoken need to application readiness.", size=15, color=NAVY, bold=True, first=True, sa=3)
+para(tf, "Pitch: Taiyaar turns a spoken request into a source-backed checklist and a clear next step — without pretending to approve the application.", size=11.5, color=NAVY, sa=0)
+footer(s, True)
+
 notes = [
     # 1
     "Open with the student's line spoken aloud, in Hindi-English. Land one distinction: this is an application-readiness problem, not a search problem. UMANG finds services; NSP takes applications; nobody tells THIS student what they personally need before applying. Close by reading the amber pitch line verbatim.",
@@ -529,6 +564,8 @@ notes = [
     "Play or perform this demo live. The student asks 'Toh main eligible hoon?' — the hardest thing we could ask. Taiyaar explicitly declines to judge eligibility, shows what is verified vs unresolved on screen, and gives one action. This single scenario covers four EY stress conditions: code-mixed speech, a missing document, ambiguous eligibility, and poor-audio recovery.",
     # 7
     "Frame the comparison honestly: same pack, five prospective users, no help. In our 5-person cognitive walkthrough on public NSP material, 4 of 5 could not name their next step and 3 missed the caste certificate — the walkthrough is labelled as such because the approved pack was not released. The one design change it triggered: OTR is now item #1 and opens the spoken recap. Close on the targets: ~2.8 s per turn and ~Rs 4-6 per case are design targets, not results.",
+    # 8
+    "Close by introducing the team: Shivam Kumar (Team Leader), Gaurav Yadav and Sarvagya Saumya, all from NIT Patna. Restate the pitch line verbatim, thank the jury, and hand over to the live demo or Q&A.",
 ]
 for sl, nt in zip(prs.slides, notes):
     sl.notes_slide.notes_text_frame.text = nt
