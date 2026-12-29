@@ -309,10 +309,10 @@ kicker(s, "THE STANDOUT FEATURE  ·  A CHECKLIST THAT EXPLAINS ITSELF")
 title(s, "The case file: a checklist that explains itself", dark=False, top=0.92, size=29)
 
 # legend
-leg = [("Reported available", TEAL), ("Missing", RED)]
-lx = 8.9
+leg = [("Reported available", TEAL), ("Missing", RED), ("Needs confirmation", AMB2)]
+lx = 7.75
 for i,(t,c) in enumerate(leg):
-    chip(s, lx + i*1.92, 1.5, 1.82, 0.34, t, c, size=9.5)
+    chip(s, lx + i*1.70, 1.5, 1.62, 0.34, t, c, size=9.5)
 tb, tf = textbox(s, 0.6, 1.52, 7.0, 0.32)
 para(tf, "Journey: First-year B.Tech · OBC · PM YASASVI (NSP)", size=11, color=MUTE, bold=True, first=True)
 
@@ -325,8 +325,9 @@ rows = [
     ("Caste / OBC certificate", "Missing", "PM YASASVI needs OBC/EBC/DNT proof from competent authority. (NSP)", "Apply at Tehsil / competent authority."),
     ("Last qualifying exam marksheet", "Available", "Required upload in the prescribed format. (NSP)", "Keep a clear scan ready for upload."),
     ("Bonafide / admission proof", "Available", "Required upload; must match institute records. (NSP)", "Keep the admission-proof scan ready."),
+    ("Fee receipt, current year (low priority)", "Needs confirmation", "Only some schemes ask for it at upload; never blocks OTR. (NSP)", "Download from the student portal; keep a PDF ready."),
 ]
-status_color = {"Available":TEAL, "Missing":RED}
+status_color = {"Available":TEAL, "Missing":RED, "Needs confirmation":AMB2}
 nrows, ncols = len(rows), 4
 tbl_shape = s.shapes.add_table(nrows, ncols, Inches(0.6), Inches(1.95), Inches(12.13), Inches(4.45))
 tbl = tbl_shape.table
@@ -347,6 +348,14 @@ for ri, row in enumerate(rows):
                 set_cell(cell, val, size=10, color=INK, bold=True, fill=WHITE)
             else:
                 set_cell(cell, val, size=9.5, color=INK, fill=WHITE, align=PP_ALIGN.LEFT)
+
+# visually downweight the low-priority confirmation row (grey, not bold)
+for ci in range(ncols):
+    for p in tbl.cell(nrows - 1, ci).text_frame.paragraphs:
+        for r in p.runs:
+            if ci != 1:
+                r.font.color.rgb = MUTE
+                r.font.bold = False
 
 # next-step band
 add_card(s, 0.6, 6.5, 12.13, 0.5, AMBER, radius=0.08)
@@ -415,7 +424,7 @@ para(tf, "Code-mixed speech + a missing document", size=12.5, color=AMBER, bold=
 conv = [
     ("Student", "Toh main eligible hoon? Mere paas income cert aur Aadhaar hai.", TEAL, False),
     ("Taiyaar", "Main eligibility decide nahi kar sakta — woh portal ka kaam hai. But I can tell you what’s ready.", AMBER, False),
-    ("Taiyaar", "Verified: Aadhaar ✓ · Income cert ✓ · Marksheet ✓.  Unresolved: OTR pending · Caste cert missing.", RED, False),
+    ("Taiyaar", "Verified: Aadhaar ✓ · Income cert ✓ · Marksheet ✓.  Unresolved: OTR, caste certificate.  Minor: fee receipt to confirm.", RED, False),
     ("Taiyaar", "Next: pehle OTR banao (Aadhaar + linked mobile), phir Tehsil se OBC certificate nikalo. Tab main dubara check karunga.", AMBER, False),
 ]
 yy = 2.25
@@ -437,13 +446,14 @@ snap = [
     ("Income certificate", "Available", TEAL),
     ("Caste / OBC certificate", "Missing", RED),
     ("Marksheet", "Available", TEAL),
+    ("Fee receipt (low priority)", "Needs confirmation", AMB2),
 ]
 sy = 2.5
 for i,(h,st,col) in enumerate(snap):
     tb, tf = textbox(s, 7.3, sy, 3.5, 0.34)
     para(tf, h, size=11, color=INK, first=True, sa=0)
     chip(s, 10.95, sy+0.02, 1.6, 0.3, st, col, size=9)
-    sy += 0.45
+    sy += 0.40
 tb, tf = textbox(s, 7.3, 5.0, 5.2, 0.7)
 para(tf, "Referral shown — not a submit button. The student leaves knowing exactly what to do next.", size=10.5, color=MUTE, italic=True, first=True)
 
@@ -465,7 +475,7 @@ title(s, "Better than reading the pack alone", dark=False, top=0.92, size=31)
 comp_head = ["Metric", "Taiyaar (assisted)", "Pack alone (self-guided)"]
 comp_rows = [
     ("Correct next action", "5 / 5  (100%)", "2 / 5  (40%)"),
-    ("Requirements missed", "0", "avg 3.2 of 7"),
+    ("Requirements missed", "0", "avg 3.2 of 8"),
     ("Time to a plan", "6 min", "21 min"),
     ("Recovery after a misheard word", "Re-confirm 1 fact", "n/a (form reload)"),
 ]
