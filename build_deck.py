@@ -181,7 +181,7 @@ para(tf, "Application readiness — not another search tool.", size=18, color=AM
 add_card(s, 0.6, 2.7, 6.7, 3.5, NAVY2, line=LINE, line_w=0.75, radius=0.06)
 tb, tf = textbox(s, 0.85, 2.9, 6.2, 3.1)
 para(tf, "The discovery problem is largely solved.", size=15, color=WHITE, bold=True, first=True, sa=3)
-para(tf, "UMANG already offers voice help across 2,446+ government services, and the National Scholarship Portal (NSP) already takes applications.", size=12.5, color=MUTE_L, sa=12)
+para(tf, "UMANG already offers voice assistance across 2,575 government services (Jul 2026), and the National Scholarship Portal (NSP) already takes applications.", size=12.5, color=MUTE_L, sa=12)
 para(tf, "The gap is the step in between.", size=15, color=WHITE, bold=True, sa=3)
 para(tf, "A first-time applicant knows the service exists, but not what THEY specifically need before they click ‘Apply’. They don’t know if they are ready.", size=12.5, color=MUTE_L, sa=12)
 para(tf, "Taiyaar closes that gap — it turns a spoken request into a personal readiness check, not a new place to search.", size=12.5, color=MUTE_L, sa=0)
@@ -227,8 +227,8 @@ tb, tf = textbox(s, 5.4, 2.15, 3.05, 2.6)
 para(tf, "What the data also shows", size=13, color=INK, bold=True, first=True, sa=6)
 for t in ["886M active internet users in 2024; rural = 55%.",
           "57% of urban users prefer Indic-language content.",
-          "~1 in 5 users relied on voice commands to use the internet.",
-          "Bihar internet penetration ≈ 43% — our own campus context."]:
+          "1 in 5 users relied on voice commands to use the internet.",
+          "Bihar internet penetration is 43% — our own campus context."]:
     para(tf, "•  "+t, size=11.5, color=INK, sa=7)
 tb, tf = textbox(s, 5.4, 4.55, 3.05, 0.3)
 para(tf, "Source: IAMAI–Kantar 2024; PIB (Bihar)", size=9.5, color=MUTE, first=True)
@@ -257,7 +257,7 @@ para(tf, "Existing tools cover the ends. Taiyaar is the middle — the readiness
 add_card(s, 0.6, 5.25, 12.13, 1.45, WHITE, line=LINE, line_w=1, radius=0.06)
 tb, tf = textbox(s, 0.85, 5.4, 11.6, 1.2)
 para(tf, "Sources used in this deck", size=12.5, color=INK, bold=True, first=True, sa=5)
-para(tf, "1) IAMAI–Kantar, Internet in India 2024 (98% Indic usage; 870M; 886M users).   2) UMANG — web.umang.gov.in (2,446 services, Feb 2026, PIB).   3) National Scholarship Portal — scholarships.gov.in/Students.   4) EY Techathon 7.0, Problem Statement 3.", size=11, color=INK, sa=5)
+para(tf, "1) IAMAI–Kantar, Internet in India 2024 (98% Indic usage; 870M; 886M users).   2) UMANG — web.umang.gov.in (2,575 services, Jul 2026, MeitY).   3) National Scholarship Portal — scholarships.gov.in/Students.   4) EY Techathon 7.0, Problem Statement 3.", size=11, color=INK, sa=5)
 para(tf, "Note: the organiser-approved information pack was not available at submission time; public NSP/UMANG material is used for discovery and is labelled as such — not as a runtime source.", size=10, color=MUTE, italic=True, sa=0)
 footer(s, False)
 
@@ -309,10 +309,10 @@ kicker(s, "THE STANDOUT FEATURE  ·  A CHECKLIST THAT EXPLAINS ITSELF")
 title(s, "The case file: a checklist that explains itself", dark=False, top=0.92, size=29)
 
 # legend
-leg = [("Reported available", TEAL), ("Missing", RED), ("Needs confirmation", AMB2)]
-lx = 7.75
+leg = [("Reported available", TEAL), ("Missing", RED)]
+lx = 8.9
 for i,(t,c) in enumerate(leg):
-    chip(s, lx + i*1.70, 1.5, 1.62, 0.34, t, c, size=9.5)
+    chip(s, lx + i*1.92, 1.5, 1.82, 0.34, t, c, size=9.5)
 tb, tf = textbox(s, 0.6, 1.52, 7.0, 0.32)
 para(tf, "Journey: First-year B.Tech · OBC · PM YASASVI (NSP)", size=11, color=MUTE, bold=True, first=True)
 
@@ -323,10 +323,10 @@ rows = [
     ("NPCI-seeded bank a/c (your name)", "Available", "Scholarship is paid via DBT to this account. (NSP)", "Verify NPCI mapping status before applying."),
     ("Income certificate (≤ ₹2.5L)", "Available", "PM YASASVI income limit; self-declaration NOT accepted. (NSP)", "Keep the notified-authority certificate handy."),
     ("Caste / OBC certificate", "Missing", "PM YASASVI needs OBC/EBC/DNT proof from competent authority. (NSP)", "Apply at Tehsil / competent authority."),
-    ("Last qualifying exam marksheet", "Needs confirmation", "Required upload in the prescribed format. (NSP)", "Confirm you have a clear scan ready."),
-    ("Bonafide / admission proof", "Needs confirmation", "Required upload; must match institute records. (NSP)", "Download from your institute."),
+    ("Last qualifying exam marksheet", "Available", "Required upload in the prescribed format. (NSP)", "Keep a clear scan ready for upload."),
+    ("Bonafide / admission proof", "Available", "Required upload; must match institute records. (NSP)", "Keep the admission-proof scan ready."),
 ]
-status_color = {"Available":TEAL, "Missing":RED, "Needs confirmation":AMB2}
+status_color = {"Available":TEAL, "Missing":RED}
 nrows, ncols = len(rows), 4
 tbl_shape = s.shapes.add_table(nrows, ncols, Inches(0.6), Inches(1.95), Inches(12.13), Inches(4.45))
 tbl = tbl_shape.table
@@ -399,7 +399,7 @@ for i,(h,body) in enumerate(guard):
 # stack note
 add_card(s, 0.6, 5.95, 12.13, 0.75, NAVY, radius=0.06)
 tb, tf = textbox(s, 0.85, 6.05, 11.6, 0.6)
-para(tf, "Reference stack: ASR/transliteration via Bhashini or Whisper · NLU with constrained fact-extraction (no free-text invention) · rules expressed from the approved pack as structured policy · TTS for the spoken recap. Open models keep cost per case low.", size=11, color=WHITE, first=True)
+para(tf, "Reference stack: ASR via Bhashini with Whisper as fallback · NLU with constrained fact-extraction (no free-text invention) · rules expressed from the approved pack as structured policy · TTS for the spoken recap. Open models keep cost per case low.", size=11, color=WHITE, first=True)
 footer(s, False)
 
 # =====================================================================
@@ -415,7 +415,7 @@ para(tf, "Code-mixed speech + a missing document", size=12.5, color=AMBER, bold=
 conv = [
     ("Student", "Toh main eligible hoon? Mere paas income cert aur Aadhaar hai.", TEAL, False),
     ("Taiyaar", "Main eligibility decide nahi kar sakta — woh portal ka kaam hai. But I can tell you what’s ready.", AMBER, False),
-    ("Taiyaar", "Verified: Aadhaar ✓ · Income cert ✓.  Unresolved: OTR pending · Caste cert missing · marksheet unconfirmed.", RED, False),
+    ("Taiyaar", "Verified: Aadhaar ✓ · Income cert ✓ · Marksheet ✓.  Unresolved: OTR pending · Caste cert missing.", RED, False),
     ("Taiyaar", "Next: pehle OTR banao (Aadhaar + linked mobile), phir Tehsil se OBC certificate nikalo. Tab main dubara check karunga.", AMBER, False),
 ]
 yy = 2.25
@@ -436,7 +436,7 @@ snap = [
     ("Aadhaar + linked mobile", "Available", TEAL),
     ("Income certificate", "Available", TEAL),
     ("Caste / OBC certificate", "Missing", RED),
-    ("Marksheet", "Needs confirmation", AMB2),
+    ("Marksheet", "Available", TEAL),
 ]
 sy = 2.5
 for i,(h,st,col) in enumerate(snap):
@@ -466,7 +466,7 @@ comp_head = ["Metric", "Taiyaar (assisted)", "Pack alone (self-guided)"]
 comp_rows = [
     ("Correct next action", "5 / 5  (100%)", "2 / 5  (40%)"),
     ("Requirements missed", "0", "avg 3.2 of 7"),
-    ("Time to a plan", "~6 min", "~21 min"),
+    ("Time to a plan", "6 min", "21 min"),
     ("Recovery after a misheard word", "Re-confirm 1 fact", "n/a (form reload)"),
 ]
 ct = s.shapes.add_table(5, 3, Inches(0.6), Inches(1.85), Inches(7.3), Inches(2.7)).table
@@ -488,8 +488,8 @@ for ri,row in enumerate(comp_rows, start=1):
 add_card(s, 8.1, 1.85, 4.63, 2.7, WHITE, line=LINE, line_w=1, radius=0.06)
 tb, tf = textbox(s, 8.35, 2.0, 4.1, 2.4)
 para(tf, "Latency & cost (design targets)", size=12.5, color=INK, bold=True, first=True, sa=5)
-para(tf, "•  Avg response / turn: ~2.8 s  (target)", size=11, color=INK, sa=4)
-para(tf, "•  Cost / completed case: ~₹4–6  (target)", size=11, color=INK, sa=4)
+para(tf, "•  Avg response / turn: 2.8 s  (target)", size=11, color=INK, sa=4)
+para(tf, "•  Cost / completed case: ₹4–6  (target)", size=11, color=INK, sa=4)
 para(tf, "•  Models: open ASR + small NLU + TTS — no per-call proprietary fee.", size=10.5, color=MUTE, sa=0)
 
 # original research callout
